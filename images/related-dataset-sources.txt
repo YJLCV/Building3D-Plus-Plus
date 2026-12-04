@@ -1,0 +1,17 @@
+Sources of the four related-dataset thumbnails (cropped or paired views):
+
+Building3D — Ruisheng Wang, Shangfeng Huang, Hongxin Yang.
+https://szusic.github.io/Building3D/assets/img/wireframe.gif
+https://szusic.github.io/Building3D/assets/img/mesh.gif
+CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+BuildingWorld — Shangfeng Huang, Ruisheng Wang, Xin Wang.
+https://szusic.github.io/BuildingWorld/assets/img/home/introduction.png
+CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+PCFootprint — Haoyuan Shen, Kuihao Wang, Ruisheng Wang, Yujun Liu; Fig. 1(d).
+https://arxiv.org/html/2606.20455v1#S2.F1
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+PanoHK360 — Yunxiao Chen et al.; teaser, panel (d).
+https://szucyx.github.io/PanoHK360/assets/images/teaser.webp
