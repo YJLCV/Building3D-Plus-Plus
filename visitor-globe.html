@@ -6,7 +6,10 @@
   <meta name="robots" content="noindex">
   <base target="_blank">
   <title>Building3D++ visitor globe</title>
-  <style>html,body{margin:0;padding:0;width:100%;overflow:hidden;background:transparent}</style>
+  <style>
+    html,body{margin:0;padding:0;width:100%;overflow:hidden;background:transparent}
+    body:not([data-visitor-feed]) .mmvst_inner{display:none!important}
+  </style>
 </head>
 <body>
   <script>
@@ -23,6 +26,18 @@
         const src = new URL(raw);
         if (src.origin !== "https://mapmyvisitors.com" || src.pathname !== "/globe.js" ||
             !src.searchParams.get("d") || src.username || src.password || src.hash) return;
+        // The vendor draws the base sphere even when its separate statistics
+        // request fails. Keep the live visual gated on that second script, not
+        // the decorative geometry. No retries, alternate trackers or fake dots.
+        document.addEventListener("load", function acceptFeed(event) {
+          const el = event.target;
+          if (el?.tagName !== "SCRIPT" || !el.src) return;
+          const feed = new URL(el.src);
+          if (feed.origin !== src.origin || feed.pathname !== "/globe_call_home.js" ||
+              feed.searchParams.get("d") !== src.searchParams.get("d")) return;
+          document.body.setAttribute("data-visitor-feed", "loaded");
+          document.removeEventListener("load", acceptFeed, true);
+        }, true);
         const script = document.createElement("script");
         script.id = "mmvst_globe";
         script.src = src.href;
