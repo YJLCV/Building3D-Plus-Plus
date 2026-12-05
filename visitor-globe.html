@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <base target="_blank">
+  <title>Building3D++ visitor globe</title>
+  <style>html,body{margin:0;padding:0;width:100%;overflow:hidden;background:transparent}</style>
+</head>
+<body>
+  <script>
+    // The official script uses its window's protocol when it records visits.
+    // Open it in a real HTTPS document, never about:blank or about:srcdoc.
+    (() => {
+      const site = "https://yjlcv.github.io/Building3D-Plus-Plus/";
+      if (location.href !== site + "visitor-globe.html" || window.parent === window) return;
+      try {
+        const owner = window.parent.location;
+        if (owner.origin + owner.pathname !== site) return;
+        const raw = window.frameElement?.getAttribute("data-widget-src");
+        if (!raw) return;
+        const src = new URL(raw);
+        if (src.origin !== "https://mapmyvisitors.com" || src.pathname !== "/globe.js" ||
+            !src.searchParams.get("d") || src.username || src.password || src.hash) return;
+        const script = document.createElement("script");
+        script.id = "mmvst_globe";
+        script.src = src.href;
+        document.body.appendChild(script);
+      } catch { /* A direct, cross-origin or unconfigured preview does not count. */ }
+    })();
+  </script>
+</body>
+</html>

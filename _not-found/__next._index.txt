@@ -2,4 +2,4 @@
 2:I[6662,[],""]
 3:I[6348,[],""]
 :HL["/Building3D-Plus-Plus/_next/static/css/9238507d9dec990f.css","style"]
-0:{"rsc":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/Building3D-Plus-Plus/_next/static/css/9238507d9dec990f.css","precedence":"next"}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"7UQpdUhliuHOD0NI6hA7p"}
+0:{"rsc":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/Building3D-Plus-Plus/_next/static/css/9238507d9dec990f.css","precedence":"next"}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"HPa_iIZCK1Kzf9dve2KWb"}
