@@ -1,5 +1,5 @@
 1:"$Sreact.fragment"
 2:I[6662,[],""]
 3:I[6348,[],""]
-:HL["/Building3D-Plus-Plus/_next/static/css/9f8e48e98facf01c.css","style"]
-0:{"rsc":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/Building3D-Plus-Plus/_next/static/css/9f8e48e98facf01c.css","precedence":"next"}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"W1w2-WG2HbSc235evlByR"}
+:HL["/Building3D-Plus-Plus/_next/static/css/930f54757d9360af.css","style"]
+0:{"rsc":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/Building3D-Plus-Plus/_next/static/css/930f54757d9360af.css","precedence":"next"}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"eNEfymMMkthUvtMzAHlab"}
