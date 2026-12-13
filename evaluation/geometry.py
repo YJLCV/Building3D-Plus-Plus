@@ -1,4 +1,4 @@
-"""Building3D++ leaderboard geometry metrics for meshes in a shared normalized frame."""
+"""Building3D++ geometry metrics for meshes in a shared normalized frame."""
 
 import numpy as np
 

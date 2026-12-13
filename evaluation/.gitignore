@@ -2,3 +2,13 @@ __pycache__/
 *.py[cod]
 .venv/
 results/
+data/
+*.obj
+*.obg
+*.ply
+*.npz
+*.csv
+*.json
+*.jsonl
+*.pt
+*.pth

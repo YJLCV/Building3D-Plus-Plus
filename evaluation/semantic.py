@@ -1,8 +1,8 @@
-"""Projected-point scores for the Building3D++ reconstruction leaderboard."""
+"""Building3D++ semantic evaluation on sampled surface points."""
 
 import numpy as np
 
-NAMES = ("Wall", "Window", "Door", "Roof", "Railing", "Steps", "Balcony", "Air Conditioner")
+NAMES = ("Wall", "Window", "Door", "Roof", "Railing", "Stairs", "Balcony", "Air Conditioner")
 CLASSES = {"3.0": (0, 1, 2, 3, 6), "3.3": tuple(range(8))}
 UNKNOWN = -100
 THRESHOLD = 0.02

@@ -89,7 +89,7 @@ def _cuda():
     except cp.cuda.runtime.CUDARuntimeError as exc:
         raise RuntimeError("Cannot initialize CUDA. Check the NVIDIA driver and CUDA runtime.") from exc
 
-    # Disable fused multiply-add to reproduce the benchmark's distance comparisons.
+    # Keep distance comparisons consistent across devices.
     kernel = cp.RawKernel(_KERNEL, "exact_query", options=("--fmad=false",))
     return cp, kernel
 

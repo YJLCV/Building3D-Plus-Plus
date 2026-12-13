@@ -35,16 +35,21 @@ def read_manifest(path):
     seen = set()
     with path.open(encoding="utf-8-sig", newline="") as stream:
         rows = csv.DictReader(stream)
-        if rows.fieldnames != ["uid", "pred", "gt", "success"]:
-            raise ValueError("Expected CSV header: uid,pred,gt,success")
+        columns = ["uid", "pred", "gt"]
+        if rows.fieldnames not in (columns, columns + ["success"]):
+            raise ValueError("Expected CSV header: uid,pred,gt")
         for line, record in enumerate(rows, 2):
             uid = record["uid"]
             if not uid or uid != uid.strip() or uid in seen:
                 raise ValueError(f"Row {line}: invalid or duplicate uid")
             seen.add(uid)
-            if None in record or record["success"] not in ("0", "1"):
-                raise ValueError(f"Row {line}: expected four columns; success must be 0 or 1")
-            task = dict(uid=uid, success=record["success"] == "1")
+            if None in record or not record["pred"] or not record["gt"]:
+                raise ValueError(f"Row {line}: expected a prediction and ground-truth path")
+            task = dict(uid=uid)
+            if "success" in record:
+                if record["success"] not in ("0", "1"):
+                    raise ValueError(f"Row {line}: success must be 0 or 1")
+                task["success"] = record["success"] == "1"
             for key in ("pred", "gt"):
                 mesh = path.parent / record[key]
                 if not mesh.is_file():
@@ -63,7 +68,8 @@ def run_one(task, lod):
     gt, gl = meshes.load(task["gt"], classes)
     seed = zlib.crc32(uid.encode("utf-8"))
     geo, pf, gf, pairs = geometry.evaluate(pred, gt, seed, nearest)
-    geo["success"] = task["success"]
+    if "success" in task:
+        geo["success"] = task["success"]
     return {
         "uid": uid,
         "geometry": geo,
@@ -80,12 +86,11 @@ def summary(rows, lod):
         finite = values[np.isfinite(values)]
         valid[key] = len(finite)
         stats[key] = float(finite.mean()) if len(finite) else None
-    return {
-        "protocol": "Building3D++ projected points (2026-12-11)",
+    result = {
+        "protocol": "Building3D++ projected points",
         "lod": lod,
         "classes": {c: semantic.NAMES[c] for c in semantic.CLASSES[lod]},
         "num_valid": len(rows),
-        "decoder_failed": sum(not r["geometry"]["success"] for r in rows),
         "points": geometry.SURFACE_POINTS,
         "edge_points": geometry.EDGE_POINTS,
         "seed": "CRC32(UTF-8 UID)",
@@ -95,11 +100,14 @@ def summary(rows, lod):
         "geometry": stats,
         "semantic": semantic.aggregate([r["semantic"] for r in rows]),
     }
+    if "success" in rows[0]["geometry"]:
+        result["decoder_failed"] = sum(not r["geometry"]["success"] for r in rows)
+    return result
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--manifest", required=True, type=Path, help="CSV: uid,pred,gt,success")
+    parser.add_argument("--manifest", required=True, type=Path, help="CSV: uid,pred,gt")
     parser.add_argument("--lod", required=True, choices=semantic.CLASSES)
     parser.add_argument("--output", required=True, type=Path, help="New directory for this run")
     args = parser.parse_args()
