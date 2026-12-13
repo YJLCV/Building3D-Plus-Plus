@@ -1,3 +1,3 @@
 :HL["/Building3D-Plus-Plus/_next/static/css/459fdd6cb25f79dd.css","style"]
 :HL["/Building3D-Plus-Plus/_next/static/css/2619777835a3e054.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}},"staleTime":300,"buildId":"NA-82PL3GuP6tjMcOVn7U"}
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}},"staleTime":300,"buildId":"F_idquaS62XC2_ivfDmi3"}
