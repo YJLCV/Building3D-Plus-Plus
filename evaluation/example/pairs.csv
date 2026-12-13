@@ -1,0 +1,2 @@
+uid,pred,gt,success
+toy-box,prediction.obj,reference.obj,1

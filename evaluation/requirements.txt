@@ -1,0 +1,5 @@
+# Tested with Python 3.11. Install the CuPy wheel for your CUDA toolkit separately.
+numpy==2.4.6
+scipy==1.17.1
+trimesh==4.12.2
+networkx==3.6.1
